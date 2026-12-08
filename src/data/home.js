@@ -7,9 +7,9 @@ const years = siteConfig.yearsExperience;
 
 export const homePage = {
   seo: {
-    title: "Fire Protection Company in Chennai | Aswin Fire System",
+    title: "Fire Protection Company HO in Chennai | Aswin Fire System",
     description:
-      "Design, supply, installation and AMC of fire hydrant, sprinkler, fire alarm, MVWS and gas suppression systems for hospitals, industry and commercial buildings across South India.",
+      "Design, Supply, installation and AMC of fire hydrant, sprinkler, fire alarm, MVWS and gas suppression systems for hospitals, industry and commercial buildings across South India.",
   },
 
   // Hero banners 1–3. `eyebrow` lines with unconfirmed values are composed at runtime.
@@ -51,16 +51,12 @@ export const homePage = {
 
   // Key numbers: years/projects only appear once set in siteConfig.
   keyNumbers: [
-    years ? { value: years, suffix: "+", label: "years", text: "of fire protection engineering" } : null,
-    siteConfig.projectsCount
-      ? { value: siteConfig.projectsCount, suffix: "+", label: "projects", text: "designed, installed and commissioned" }
-      : null,
-    { value: siteConfig.clientsCount, suffix: "+", label: "clients", text: `across ${siteConfig.sectorsCount} sectors` },
-    { value: siteConfig.sectorsCount, suffix: "", label: "sectors", text: "served by one engineering team" },
-    { value: siteConfig.statesCount, suffix: "+", label: "states", text: "served across India" },
-    // TODO: fourth card – currently a copy of the "states" card; the client will supply its content.
-    { value: siteConfig.years, suffix: "+", label: "years ", text: "of fire protection engineering" },
-  ].filter(Boolean),
+  { value: 200, suffix: "+", label: "projects", text: "completed across 20 sectors" },
+  { value: 150, suffix: "+", label: "clients", text: "served across India" },
+  { value: 26, suffix: "+", label: "years", text: "of experience in fire protection engineering" },
+  { value: 20, suffix: "+", label: "sectors", text: "served by one engineering team" },
+  { value: 9, suffix: "+", label: "states", text: "served across India" },
+],
 
   whatWeDo: {
     eyebrow: "What we do",
