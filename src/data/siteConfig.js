@@ -20,7 +20,7 @@ export const siteConfig = {
 
   // ── Unconfirmed figures (hidden while null) ───────────────────────────
   foundedYear: 2010, // TODO: e.g. 2005 → shows "Since 2005"
-  yearsExperience: 16, // TODO: e.g. 20 → "20+ years" stat and hero line
+  yearsExperience: 26, // TODO: e.g. 20 → "20+ years" stat and hero line
   projectsCount: null, // TODO: e.g. 500 → "500+ projects" stat
   responseTime: null, // TODO: e.g. "2 working hours" (contact intro)
   workingHours: null, // TODO: e.g. "Mon–Sat, 9:30 am – 6:30 pm"
