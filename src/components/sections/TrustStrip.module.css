@@ -1,0 +1,60 @@
+.strip {
+  padding-block: clamp(3.5rem, 7vw, 5.5rem);
+  border-bottom: 1px solid var(--b-10);
+  overflow: hidden;
+}
+.head {
+  margin-bottom: clamp(2rem, 4vw, 3rem);
+}
+.labelRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.5rem 2rem;
+}
+.count {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--b-60);
+}
+/* Home: plain body text, left aligned */
+.label {
+  font-family: var(--font-body);
+  font-size: var(--fs-body);
+  font-weight: 400;
+  color: var(--dark);
+  text-align: left;
+}
+/* Projects page: section heading; the strip already provides the bottom spacing */
+.heading {
+  margin-bottom: 0;
+}
+.rows {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+.tile {
+  position: relative;
+  width: clamp(130px, 14vw, 180px);
+  height: clamp(70px, 7vw, 90px);
+  margin-right: 1rem;
+  border: 1px solid var(--b-10);
+  border-radius: var(--radius);
+  background: var(--white);
+  flex: none;
+}
+.logo {
+  object-fit: contain;
+  padding: 0.9rem 1.1rem;
+  filter: grayscale(1);
+  opacity: 0.75;
+  transition: filter 0.4s, opacity 0.4s;
+}
+@media (hover: hover) {
+  .tile:hover .logo {
+    filter: none;
+    opacity: 1;
+  }
+}
