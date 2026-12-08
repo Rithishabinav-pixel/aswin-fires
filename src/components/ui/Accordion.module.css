@@ -1,73 +1,156 @@
+
 .list {
   border-top: 1px solid var(--b-15);
+  width: 100%;
 }
+
 .item {
   border-bottom: 1px solid var(--b-15);
+  width: 100%;
 }
+
 .h {
   font-size: inherit;
+  font-weight: inherit;
+  margin: 0;
 }
+
 .trigger {
+  appearance: none;
+  -webkit-appearance: none;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+
   width: 100%;
   display: grid;
-  grid-template-columns: auto 1fr auto;
+  grid-template-columns: auto minmax(0, 1fr) auto;
   gap: clamp(1rem, 3vw, 2.5rem);
   align-items: center;
   text-align: left;
+
   padding: clamp(1.4rem, 3vw, 2rem) 0;
   min-height: 44px;
 }
+
+.trigger:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 4px;
+}
+
 .num {
   font-size: 0.8rem;
   font-weight: 600;
   color: var(--accent);
   letter-spacing: 0.1em;
+  white-space: nowrap;
 }
+
 .q {
+  min-width: 0;
   font-family: var(--font-head);
   font-weight: 500;
   font-size: var(--fs-h3);
   line-height: 1.25;
   transition: color 0.3s;
 }
+
 @media (hover: hover) {
   .trigger:hover .q {
     color: var(--accent);
   }
 }
+
 .icon {
   display: grid;
   place-items: center;
+  flex-shrink: 0;
+
   width: 48px;
   height: 48px;
   border-radius: 50%;
   border: 1px solid var(--b-15);
-  transition: transform 0.5s var(--ease), background-color 0.4s, color 0.4s, border-color 0.4s;
+
+  transition:
+    transform 0.5s var(--ease),
+    background-color 0.4s,
+    color 0.4s,
+    border-color 0.4s;
 }
+
 .open .icon {
   transform: rotate(45deg);
   background: var(--accent);
   border-color: var(--accent);
   color: var(--white);
 }
+
+/* Smooth accordion animation */
+
 .panel {
-  display: grid;
-  grid-template-rows: 0fr;
-  transition: grid-template-rows 0.55s var(--ease);
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.5s var(--ease);
 }
+
 .open .panel {
-  grid-template-rows: 1fr;
+  max-height: 1000px;
 }
+
 .panelInner {
   overflow: hidden;
 }
+
 .panelInner p {
+  margin: 0;
   padding: 0 0 2rem calc(clamp(1rem, 3vw, 2.5rem) + 1.6rem);
   max-width: 52rem;
   color: var(--b-60);
+  line-height: 1.7;
 }
+
 @media (max-width: 560px) {
   .panelInner p {
     padding-left: 0;
+    padding-bottom: 1.5rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .panel {
+    transition: none;
+  }
+}
+
+
+@media (max-width: 560px) {
+  .trigger {
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    gap: 1rem;
+  }
+
+  .icon {
+    width: 40px;
+    height: 40px;
+  }
+
+  .icon svg {
+    width: 20px;
+    height: 20px;
+  }
+
+  .panelInner p {
+    padding-left: 0;
+    padding-bottom: 1.5rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .panel,
+  .icon,
+  .q {
+    transition: none;
   }
 }
