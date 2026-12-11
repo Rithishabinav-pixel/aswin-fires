@@ -21,7 +21,7 @@ export default function TrustStrip({ label, heading, id }) {
               {label}
             </p>
             <span className={styles.count} data-aos="fade-up" data-aos-delay="100">
-              60+ organisations · 20 sectors · 9+ states
+              650+ organisations · 20 sectors · 9+ states
             </span>
           </div>
         )}

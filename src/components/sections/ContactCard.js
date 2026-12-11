@@ -40,7 +40,7 @@ export default function ContactCard() {
         <li>
           <UserRound size={20} aria-hidden="true" />
           <div>
-            <span className={styles.k}>Phone</span>
+            <span className={styles.k}>Mobile</span>
             {/* <span>{phones.md.name}</span> */}
             <a href={phones.md.href} className="link-u">
               {phones.md.display}
