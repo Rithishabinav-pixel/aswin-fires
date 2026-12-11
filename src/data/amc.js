@@ -33,9 +33,9 @@ export const amcPage = {
   plansHeading: "AMC plans",
   // TODO: confirm plan names, visit frequency and response times; fill `includes` to show them.
   plans: [
-    { name: "Essential", bestFor: "Small buildings, single system", includes: null },
-    { name: "Comprehensive", bestFor: "Multi-system buildings", includes: null },
-    { name: "Critical Care", bestFor: "Hospitals, data centres, plants", includes: null, highlight: true },
+    { name: "Comprehensive AMC", bestFor: "Small buildings, single system", includes: ["Breakdown calls and repairs","Preventive maintenance","Quarterly inspection and servicing (once every 3 months)"], note:"All spare parts are included in the AMC cost."},
+    { name: "Non-Comprehensive AMC", bestFor: "Multi-system buildings", includes: ["Breakdown calls and repairs","Preventive maintenance","Quarterly inspection and servicing (once every 3 months)"], note:"Spare parts are not included and will be charged separately, at actual cost." },
+   
   ],
   servicesHeading: "Other services",
   services: [

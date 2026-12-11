@@ -12,6 +12,10 @@
   min-height: 260px;
   transition: border-color 0.4s, transform 0.5s var(--ease);
 }
+.descriptionText {
+  font-size: 16px;
+  line-height: 24px;
+}
 @media (hover: hover) {
   .role:hover {
     border-color: var(--accent);

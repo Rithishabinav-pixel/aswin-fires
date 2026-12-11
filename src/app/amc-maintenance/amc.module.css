@@ -25,18 +25,24 @@
 
 /* Plans */
 .plans {
-  display: grid;
+  /* display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: clamp(1rem, 2vw, 1.5rem);
+  gap: clamp(1rem, 2vw, 1.5rem); */
+  display: flex;
   align-items: stretch;
+  flex-wrap: wrap;
+  width: 100%;
+  gap: 20px;
+  justify-content: space-between;
 }
 .plan {
+  width: 49%;
   position: relative;
   min-width: 0;
   display: flex;
   flex-direction: column;
   gap: 1.25rem;
-  padding: clamp(2rem, 3vw, 2.75rem);
+  padding: clamp(2rem, 3vw, 2rem);
   border: 1px solid var(--w-15);
   border-radius: var(--radius);
   background: var(--w-05);
@@ -179,6 +185,12 @@
 .toBody :global(.lead) {
   color: var(--w-70);
   max-width: 34rem;
+}
+
+@media (max-width: 1200px){
+  .plan {
+    width: 100%;
+  }
 }
 
 @media (max-width: 1024px) {

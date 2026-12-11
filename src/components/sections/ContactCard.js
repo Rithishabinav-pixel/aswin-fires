@@ -40,8 +40,8 @@ export default function ContactCard() {
         <li>
           <UserRound size={20} aria-hidden="true" />
           <div>
-            <span className={styles.k}>Managing Director</span>
-            <span>{phones.md.name}</span>
+            <span className={styles.k}>Phone</span>
+            {/* <span>{phones.md.name}</span> */}
             <a href={phones.md.href} className="link-u">
               {phones.md.display}
             </a>
@@ -53,6 +53,9 @@ export default function ContactCard() {
             <span className={styles.k}>Email</span>
             <a href={`mailto:${siteConfig.email}`} className="link-u">
               {siteConfig.email}
+            </a>
+            <a href={`mailto:${siteConfig.emailOne}`} className="link-u">
+              {siteConfig.emailOne}
             </a>
           </div>
         </li>

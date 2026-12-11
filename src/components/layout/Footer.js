@@ -82,6 +82,10 @@ export default function Footer() {
                 <a href={`mailto:${siteConfig.email}`} className="link-u">
                   {siteConfig.email}
                 </a>
+                <br />
+                <a href={`mailto:${siteConfig.emailOne}`} className="link-u">
+                  {siteConfig.emailOne}
+                </a>
               </li>
             </ul>
           </div>

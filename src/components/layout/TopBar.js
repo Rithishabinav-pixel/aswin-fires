@@ -23,7 +23,7 @@ export default function TopBar({ hidden }) {
           )}
         </div>
         <Link href="/get-a-quote?type=survey" className={`link-u ${styles.survey}`}>
-          Free site survey →
+         Book a Site Survey →
         </Link>
       </div>
     </div>

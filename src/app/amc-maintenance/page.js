@@ -48,7 +48,7 @@ export default function AmcPage() {
                 <span className={styles.planNum}>{String(i + 1).padStart(2, "0")}</span>
                 <h3 className={styles.planName}>{p.name}</h3>
                 <div className={styles.best}>
-                  <span>Best for</span>
+                  <span>This plan covers:</span>
                   <p>{p.bestFor}</p>
                 </div>
                 {p.includes && (
@@ -60,6 +60,7 @@ export default function AmcPage() {
                     ))}
                   </ul>
                 )}
+                <p>{p.note}</p>
                 <Button href="/get-a-quote" label="Request AMC Quote" variant={p.highlight ? "white" : "light"} className={styles.planBtn} />
               </li>
             ))}

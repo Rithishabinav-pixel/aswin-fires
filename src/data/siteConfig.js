@@ -39,7 +39,8 @@ export const siteConfig = {
     mobile: { display: "+91 98417 33414", href: "tel:+919841733414" },
     md: { name: "Mr. Ashok Kumar", display: "+91 94443 85793", href: "tel:+919444385793" },
   },
-  email: "aswinfire@gmail.com",
+  email:  "aswinfire@gmail.com",
+  emailOne: "marketing@aswinfire.com",
   // TODO: switch to the recommended domain address once it is live.
   emailAlternative: "info@aswinfire.in",
   whatsappUrl: "https://wa.me/919841733414",

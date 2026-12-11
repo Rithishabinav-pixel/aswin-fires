@@ -25,6 +25,7 @@ export default function CareersPage() {
                   <Icon name={r.icon} size={26} />
                 </span>
                 <h3 className="h3">{r.title}</h3>
+                <p className={styles.descriptionText}>{r.description}</p>
               </li>
             ))}
           </ul>

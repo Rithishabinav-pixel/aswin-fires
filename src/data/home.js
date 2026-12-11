@@ -1,3 +1,4 @@
+
 import { P } from "@/lib/media";
 import { siteConfig } from "./siteConfig";
 import { ctas } from "./navigation";
@@ -51,8 +52,8 @@ export const homePage = {
 
   // Key numbers: years/projects only appear once set in siteConfig.
   keyNumbers: [
-  { value: 200, suffix: "+", label: "projects", text: "completed across 20 sectors" },
-  { value: 150, suffix: "+", label: "clients", text: "served across India" },
+  { value: 650, suffix: "+", label: "projects", text: "completed across 20 sectors" },
+  { value: 960, suffix: "+", label: "clients", text: "served across India" },
   { value: 26, suffix: "+", label: "years", text: "of experience in fire protection engineering" },
   { value: 20, suffix: "+", label: "sectors", text: "served by one engineering team" },
   { value: 9, suffix: "+", label: "states", text: "served across India" },
