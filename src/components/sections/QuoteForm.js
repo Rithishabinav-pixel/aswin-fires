@@ -1,6 +1,7 @@
 "use client";
 
-// UI-only forms: nothing is validated, stored or sent. Submitting navigates to /thank-you.
+// Quote, callback and application forms are UI-only: submitting navigates to /thank-you.
+// The contact form (below) actually sends via /api/contact.
 import { useEffect, useId, useRef, useState, useSyncExternalStore } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
@@ -11,6 +12,7 @@ import { careersPage } from "@/data/careers";
 import { siteConfig } from "@/data/siteConfig";
 import { searchParamStore } from "@/lib/hashStore";
 import { scrollToTarget } from "@/lib/lenis";
+import { validateContactSubmission } from "@/lib/contactValidation";
 import styles from "./Form.module.css";
 
 const [subType, getType, getTypeServer] = searchParamStore("type");
@@ -120,7 +122,7 @@ export default function QuoteForm({ focusOnMount }) {
     <form ref={ref} id="quote-form" className={styles.form} onSubmit={onSubmit} aria-labelledby="quote-form-title">
       <div className={styles.head}>
         <h2 id="quote-form-title" className="h3">
-          {type === "survey" ? "Book a free site survey" : quoteForm.heading}
+          {type === "survey" ? "Book a Site Survey" : quoteForm.heading}
         </h2>
         <p className={styles.legend}>
           <span className={styles.req}>*</span> Required fields
@@ -178,8 +180,41 @@ export default function QuoteForm({ focusOnMount }) {
 
 /* ── Contact page form: Name, Email, Phone, Location, Message ── */
 export function ContactForm() {
-  const onSubmit = useThankYou();
   const f = contactForm;
+  const [status, setStatus] = useState({ type: "idle", message: "" });
+  const submitting = status.type === "loading";
+
+  async function onSubmit(e) {
+    e.preventDefault();
+    if (submitting) return;
+
+    const form = e.target;
+    const values = Object.fromEntries(new FormData(form).entries());
+    const { ok, errors } = validateContactSubmission(values);
+    if (!ok) {
+      setStatus({ type: "error", message: Object.values(errors)[0] });
+      return;
+    }
+
+    setStatus({ type: "loading", message: "" });
+    try {
+      const res = await fetch("/api/contact", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(values),
+      });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok || !data.ok) {
+        setStatus({ type: "error", message: data.error || Object.values(data.errors ?? {})[0] || "Something went wrong. Please try again." });
+        return;
+      }
+      form.reset();
+      setStatus({ type: "success", message: "Thanks — your message has been sent. We'll get back to you shortly." });
+    } catch {
+      setStatus({ type: "error", message: "Could not reach the server. Please check your connection and try again." });
+    }
+  }
+
   return (
     <form className={styles.form} onSubmit={onSubmit} aria-labelledby="contact-form-title">
       <div className={styles.head}>
@@ -191,15 +226,20 @@ export function ContactForm() {
         </p>
       </div>
       <div className={styles.grid}>
-        <Field label={f.fields.name} name="name" required autoComplete="name" />
-        <Field label={f.fields.email} name="email" type="email" required autoComplete="email" />
-        <Field label={f.fields.phone} name="phone" type="tel" required autoComplete="tel" />
-        <Field label={f.fields.location} name="location" autoComplete="address-level2" />
+        <Field label={f.fields.name} name="name" required autoComplete="name" disabled={submitting} />
+        <Field label={f.fields.email} name="email" type="email" required autoComplete="email" disabled={submitting} />
+        <Field label={f.fields.phone} name="phone" type="tel" required autoComplete="tel" disabled={submitting} />
+        <Field label={f.fields.location} name="location" autoComplete="address-level2" disabled={submitting} />
         <div className={styles.full}>
-          <Field label={f.fields.message} name="message" textarea required />
+          <Field label={f.fields.message} name="message" textarea required disabled={submitting} />
         </div>
       </div>
-      <Button type="submit" label={f.submitLabel} className={styles.submit} />
+      {status.type !== "idle" && status.message && (
+        <p className={`${styles.status} ${status.type === "error" ? styles.error : status.type === "success" ? styles.success : ""}`} role="status">
+          {status.message}
+        </p>
+      )}
+      <Button type="submit" label={submitting ? "Sending…" : f.submitLabel} className={styles.submit} disabled={submitting} />
     </form>
   );
 }

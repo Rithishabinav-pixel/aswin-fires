@@ -99,7 +99,6 @@ export const solutions = [
       { src: P("foam tranformer.jpg"), alt: "Water spray system discharging around a transformer" },
       { src: P("foam tranformer 1.jpg"), alt: "HVWS discharge test on a power transformer" },
       { src: P("Site demo 5.jpg"), alt: "Water spray discharge test outside a building" },
-      { src: P("Site demo 6.jpg"), alt: "Engineers witnessing a hydrant flow test" },
     ],
     faqs: [
       { q: "Is a sprinkler system mandatory for my building?", a: "It depends on the building's height, occupancy and floor area under the National Building Code and local fire service rules. Our engineers can confirm the requirement during a site survey." },
@@ -129,7 +128,7 @@ export const solutions = [
     h1: "Fire detection & alarm systems",
     intro:
       "The first minutes of a fire decide its outcome. Our detection and alarm systems find fire and smoke early, alert occupants clearly and tell responders exactly where to go.",
-    heroImage: P("Fire alram.jpg"),
+    heroImage: P("Fira larm.jpg"),
     heroAlt: "Addressable fire alarm control panel with detectors and manual call point",
     featureImage: P("Fire alar,m system - parle.jpg"),
     featureAlt: "Installed fire alarm control panel on site",
@@ -172,7 +171,6 @@ export const solutions = [
       { src: P("fire alarm-system-500x500.jpg"), alt: "Fire alarm panel with detectors and sounders" },
       { src: P("Fira larm.jpg"), alt: "Fire alarm control panel with smoke detectors" },
       { src: P("beam detector 1.jpg"), alt: "Optical beam smoke detector with reflector" },
-      { src: P("Smoke Detctor.jpg"), alt: "Photoelectric smoke detector" },
       { src: P("speaker.JPG"), alt: "Ceiling speaker for public address and voice evacuation" },
     ],
     faqs: [

@@ -103,7 +103,7 @@
   overflow: hidden;
 }
 
-.panelInner p {
+.panelInner > * {
   margin: 0;
   padding: 0 0 2rem calc(clamp(1rem, 3vw, 2.5rem) + 1.6rem);
   max-width: 52rem;
@@ -112,7 +112,7 @@
 }
 
 @media (max-width: 560px) {
-  .panelInner p {
+  .panelInner > * {
     padding-left: 0;
     padding-bottom: 1.5rem;
   }
@@ -141,7 +141,7 @@
     height: 20px;
   }
 
-  .panelInner p {
+  .panelInner > * {
     padding-left: 0;
     padding-bottom: 1.5rem;
   }

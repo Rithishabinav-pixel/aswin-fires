@@ -10,10 +10,13 @@ import styles from "./Gallery.module.css";
  * `fill` makes it stretch to its parent's height (used by the two-column project popup).
  */
 export default function Gallery({ images, note, fill = false }) {
+  const [broken, setBroken] = useState(() => new Set());
+  const visible = images.filter((img) => !broken.has(img.src));
   const [i, setI] = useState(0);
   const touch = useRef(null);
-  const n = images.length;
+  const n = visible.length;
   const go = (d) => setI((v) => (v + d + n) % n);
+  const dropImage = (src) => setBroken((prev) => (prev.has(src) ? prev : new Set(prev).add(src)));
 
   useEffect(() => {
     const onKey = (e) => {
@@ -25,7 +28,9 @@ export default function Gallery({ images, note, fill = false }) {
     return () => document.removeEventListener("keydown", onKey);
   }, [n]);
 
-  const img = images[i];
+  if (n === 0) return null;
+  const idx = Math.min(i, n - 1);
+  const img = visible[idx];
   return (
     <div
       className={`${styles.gallery} ${fill ? styles.fill : ""}`}
@@ -36,8 +41,17 @@ export default function Gallery({ images, note, fill = false }) {
       }}
     >
       <div className={styles.stage}>
-        <Image key={`bg-${img.src}`} src={img.src} alt="" fill sizes="10vw" className={styles.blur} />
-        <Image key={img.src} src={img.src} alt={img.alt} fill sizes={fill ? "(max-width: 1023px) 100vw, 720px" : "(max-width: 760px) 100vw, 1240px"} className={styles.main} quality={85} />
+        <Image key={`bg-${img.src}`} src={img.src} alt="" fill sizes="10vw" className={styles.blur} onError={() => dropImage(img.src)} />
+        <Image
+          key={img.src}
+          src={img.src}
+          alt={img.alt}
+          fill
+          sizes={fill ? "(max-width: 1023px) 100vw, 720px" : "(max-width: 760px) 100vw, 1240px"}
+          className={styles.main}
+          quality={85}
+          onError={() => dropImage(img.src)}
+        />
         {n > 1 && (
           <>
             <button type="button" className={`${styles.nav} ${styles.prev}`} onClick={() => go(-1)} aria-label="Previous photo">
@@ -50,13 +64,13 @@ export default function Gallery({ images, note, fill = false }) {
         )}
         <p className={styles.caption} aria-live="polite">
           <span>
-            {String(i + 1).padStart(2, "0")} / {String(n).padStart(2, "0")}
+            {String(idx + 1).padStart(2, "0")} / {String(n).padStart(2, "0")}
           </span>
           {img.alt}
           {note && <em> · {note}</em>}
         </p>
       </div>
-      {n > 1 && (
+      {/* {n > 1 && (
         <ul className={styles.thumbs} aria-label="Photos">
           {images.map((t, k) => (
             <li key={t.src}>
@@ -72,7 +86,7 @@ export default function Gallery({ images, note, fill = false }) {
             </li>
           ))}
         </ul>
-      )}
+      )} */}
     </div>
   );
 }

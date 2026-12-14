@@ -1,8 +1,8 @@
-import { clientsPage, otherSectors, sectorTable } from "@/data/clients";
+import { clientsPage, otherSectors } from "@/data/clients";
 import { pageMeta } from "@/lib/seo";
 import PageHeader from "@/components/ui/PageHeader";
 import SectionHeading from "@/components/ui/SectionHeading";
-import DataTable from "@/components/ui/DataTable";
+import ClientSectorAccordion from "@/components/sections/ClientSectorAccordion";
 import SiteCta from "@/components/sections/SiteCta";
 import LogoWall from "@/components/sections/LogoWall";
 import RegionalPresence from "@/components/sections/RegionalPresence";
@@ -28,11 +28,11 @@ export default function ClientsPage() {
       <section className="section section--soft">
         <span className="section-num">02</span>
         <div className="container grid12">
-          <div className="col-4">
+          <div className={`col-4 ${styles.sticky}`}>
             <SectionHeading heading="Clients across sectors" />
           </div>
           <div className="col-8">
-            <DataTable columns={sectorTable.columns} rows={sectorTable.rows} caption="Named clients by sector" />
+            <ClientSectorAccordion />
             <div className={styles.others} data-aos="fade-up">
               <p className={styles.othersHead}>Also serving</p>
               <ul className="tag-list">

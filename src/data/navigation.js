@@ -8,7 +8,7 @@ export const ctas = {
   requestAmcQuote: { label: "Request AMC Quote", href: "/get-a-quote" },
   sendEnquiry: { label: "Send an Enquiry", href: "/get-a-quote" },
   startConversation: { label: "Start a Conversation", href: "/get-a-quote" },
-  siteSurvey: { label: "Book a Free Site Survey", href: "/get-a-quote?type=survey" },
+  siteSurvey: { label: "Book a Site Survey", href: "/get-a-quote?type=survey" },
   siteUpgrade: { label: "Upgrade / retrofit", href: "/get-a-quote?type=survey" },
   talkEngineer: { label: "Talk to an Engineer", href: office },
   talkTeam: { label: "Talk to Our Team", href: office },

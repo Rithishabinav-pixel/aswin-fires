@@ -1,3 +1,14 @@
+.sticky {
+  position: sticky;
+  top: calc(var(--header-h) + 2rem);
+  align-self: start;
+}
+@media (max-width: 960px) {
+  .sticky {
+    position: static;
+  }
+}
+
 .others {
   margin-top: 2.5rem;
 }

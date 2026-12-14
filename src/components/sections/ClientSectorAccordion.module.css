@@ -1,0 +1,48 @@
+.list {
+  display: grid;
+  gap: 0;
+}
+
+.row {
+  display: grid;
+  gap: 0.2rem;
+  padding: 0.85rem 0;
+  border-bottom: 1px solid var(--b-10);
+}
+
+.row:last-child {
+  border-bottom: 0;
+  padding-bottom: 0;
+}
+
+.row:first-child {
+  padding-top: 0;
+}
+
+.name {
+  font-family: var(--font-head);
+  font-weight: 500;
+  font-size: 0.98rem;
+  line-height: 1.4;
+  color: var(--dark);
+}
+
+.services {
+  font-size: 0.88rem;
+  line-height: 1.5;
+  color: var(--b-60);
+}
+
+.noteOnly .services {
+  font-style: italic;
+}
+
+:global(.section--dark) .row {
+  border-color: var(--w-10);
+}
+:global(.section--dark) .name {
+  color: var(--white);
+}
+:global(.section--dark) .services {
+  color: var(--w-70);
+}

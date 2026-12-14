@@ -51,9 +51,7 @@ export default function Accordion({ items = [] }) {
               aria-hidden={!isOpen}
               className={styles.panel}
             >
-              <div className={styles.panelInner}>
-                <p>{item.a}</p>
-              </div>
+              <div className={styles.panelInner}>{typeof item.a === "string" ? <p>{item.a}</p> : item.a}</div>
             </div>
           </div>
         );

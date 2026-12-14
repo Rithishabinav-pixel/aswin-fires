@@ -46,7 +46,6 @@ export const projects = [
     representative: true,
     images: [
       img("spr falm - site.jpg", "Sprinkler heads and smoke detector in a hospital false ceiling"),
-      img("Fire alram.jpg", "Addressable fire alarm panel with detectors"),
       img("hydrant internal.jpg", "Internal hydrant and hose cabinet"),
       img("spr 3.jpg", "Sprinkler head discharging water"),
     ],
@@ -85,7 +84,6 @@ export const projects = [
     representative: true,
     images: [
       img("fm 200 2.jpg", "Bank of FM-200 cylinders with discharge pipework"),
-      img("fm 200.jpg", "FM-200 cylinders mounted on a rack"),
       img("fm 200 4.jpg", "FM-200 cylinders in a protective cage"),
       img("fm.jpg", "Pair of clean-agent cylinders"),
       img("fm1.jpg", "Row of suppression cylinders on a wall bracket"),
@@ -113,7 +111,6 @@ export const projects = [
     images: [
       img("Hydrant valve.jpg", "Landing valve on a wet riser"),
       img("hose cabinet.jpg", "Hose reel cabinet in a corridor"),
-      img("Fire alrm  devices.png", "Fire alarm manual call points and hooters"),
     ],
   },
   {
@@ -198,7 +195,6 @@ export const projects = [
       img("fire trailer pump (0).JPG", "Trailer fire pump unit"),
       img("fire trailer pump (2).JPG", "Engineers inspecting a trailer fire pump"),
       img("fire trailer pump (3).JPG", "Trailer pump drawing water from a reservoir"),
-      img("fire trailer pump (4).JPG", "Trailer pump under test with suction hose"),
       img("fire trailer pump (5).JPG", "Trailer pump delivering water during a trial"),
       img("fire trailer pump (6).JPG", "Client handover of a trailer fire pump"),
     ],
@@ -226,7 +222,6 @@ export const projects = [
       img("Hydrant External - wonderla erection.jpg", "Erection of external hydrant line"),
       img("Hydrant External - wonderla 2.jpg", "Hose box on an external hydrant post"),
       img("hoebox - wonderla.jpg", "External hose box beside a fence"),
-      img("hose box - wonderla.jpg", "Hose box mounted on a wall"),
     ],
   },
   {
@@ -322,7 +317,6 @@ export const projects = [
     representative: false,
     images: [
       img("Blader tank jasmine (1).jpg", "Foam bladder tank with proportioner"),
-      img("Blader tank jasmine (2).jpg", "Foam bladder tank and valve trim"),
       img("Fire tank - jasmine (1).JPG", "Fire water tank under construction"),
     ],
   },

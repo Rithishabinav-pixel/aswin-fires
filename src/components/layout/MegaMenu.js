@@ -35,7 +35,7 @@ export default function MegaMenu({ type, open, onNavigate, onMouseEnter }) {
               <div className="overlay" />
               <div className={styles.featureText}>
                 <p className={styles.featureHead}>Not sure which system you need?</p>
-                <Button href="/get-a-quote?type=survey" label="Book a Free Site Survey" onClick={onNavigate} />
+                <Button href="/get-a-quote?type=survey" label="Book a Site Survey" onClick={onNavigate} />
               </div>
             </div>
           </>

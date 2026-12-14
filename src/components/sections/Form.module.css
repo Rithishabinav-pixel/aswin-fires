@@ -50,6 +50,10 @@
 .input:hover {
   border-color: var(--b-30);
 }
+.input:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
 .input:focus {
   border-color: var(--accent);
   box-shadow: 0 0 0 3px rgba(217, 29, 29, 0.15);
@@ -246,6 +250,18 @@
 }
 .submit {
   align-self: flex-start;
+}
+
+.status {
+  font-size: 0.9rem;
+  line-height: 1.5;
+  margin: -1rem 0 0;
+}
+.status.error {
+  color: var(--accent);
+}
+.status.success {
+  color: #1a7a3c;
 }
 
 /* Dark / accent variant (call-back form in the CTA band): white borders, translucent fill;
