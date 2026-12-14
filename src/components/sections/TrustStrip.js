@@ -8,20 +8,20 @@ import styles from "./TrustStrip.module.css";
  * Two rows of continuously scrolling client logos (all files in "client logos").
  * Home: a left-aligned body-text label. Projects page: pass `heading` for a section heading.
  */
-export default function TrustStrip({ label, heading, id }) {
+export default function TrustStrip({ label, heading, id ,width }) {
   const half = Math.ceil(trustLogos.length / 2);
   return (
     <section id={id} className={styles.strip} aria-label={heading || label}>
       <div className={`container ${styles.head}`}>
         {heading ? (
-          <SectionHeading heading={heading} className={styles.heading} />
+          <SectionHeading heading={heading} width={width} className={`${styles.heading} `} />
         ) : (
           <div className={styles.labelRow}>
             <p className={styles.label} data-aos="fade-up">
               {label}
             </p>
             <span className={styles.count} data-aos="fade-up" data-aos-delay="100">
-              650+ organisations · 20 sectors · 9+ states
+              960+ organisations · 20 sectors · 9+ states
             </span>
           </div>
         )}

@@ -7,7 +7,7 @@ import { ctas } from "./navigation";
 // Unknown fields stay null and their blocks are hidden in the modal.
 // TODO: fill year, scale, scope, challenge, solution, result and quote per project.
 export const projectsPage = {
-  clientsHeading: "Trusted by 60+ organisations across India",
+  clientsHeading: "Trusted by 960+ organisations across India",
   listingHeading: "Our projects",
   seo: {
     title: "Fire Protection Projects & Case Studies | Aswin Fire System",

@@ -13,6 +13,11 @@
 .heading {
   max-width: 18ch;
 }
+
+.inTwoLine .heading {
+  max-width: 19ch;
+}
+
 .center .heading {
   max-width: 20ch;
 }

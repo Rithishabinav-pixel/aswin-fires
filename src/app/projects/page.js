@@ -12,7 +12,7 @@ export default function ProjectsPage() {
   return (
     <>
       <PageHeader image={p.heroImage} alt={p.heroAlt} title={p.h1} subheading={p.intro} crumbs={[{ label: "Projects" }]} />
-      <TrustStrip heading={p.clientsHeading} />
+      <TrustStrip heading={p.clientsHeading} width={"19ch"}  />
       <section className="section">
         <div className="container">
           <ProjectGrid projects={projects} heading={p.listingHeading} layout="masonry" />

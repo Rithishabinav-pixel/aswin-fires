@@ -4,9 +4,9 @@ import styles from "./SectionHeading.module.css";
  * H2 + optional intro. `highlight` = words of the heading to colour in accent.
  * `as` lets a page use h1/h3 where the heading order requires it.
  */
-export default function SectionHeading({ heading, intro, highlight, as: Tag = "h2", align = "left", className = "", children }) {
+export default function SectionHeading({ heading, intro, highlight, as: Tag = "h2", align = "left", className = "", children ,width}) {
   return (
-    <div className={`${styles.wrap} ${align === "center" ? styles.center : ""} ${className}`}>
+    <div className={`${styles.wrap} ${align === "center" ? styles.center : ""} ${width?styles.inTwoLine:""} ${className}`}>
       {heading && (
         <Tag className={`h2 ${styles.heading}`} data-aos="fade-up">
           <Highlight text={heading} words={highlight} />

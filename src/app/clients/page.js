@@ -33,7 +33,7 @@ export default function ClientsPage() {
           </div>
           <div className="col-8">
             <ClientSectorAccordion />
-            <div className={styles.others} data-aos="fade-up">
+            {/* <div className={styles.others} data-aos="fade-up">
               <p className={styles.othersHead}>Also serving</p>
               <ul className="tag-list">
                 {otherSectors.map((s) => (
@@ -42,7 +42,7 @@ export default function ClientsPage() {
                   </li>
                 ))}
               </ul>
-            </div>
+            </div> */}
           </div>
         </div>
       </section>

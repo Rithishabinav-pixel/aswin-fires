@@ -9,7 +9,7 @@ export const clientsPage = {
       "Apollo Hospitals, CMC Vellore, Hyatt Regency, TCS, Oracle, Siemens and 60+ organisations trust Aswin Fire to protect their people and facilities.",
   },
   eyebrow: "Clients",
-  h1: "Trusted by 60+ organisations across India",
+  h1: "Trusted by 960+ organisations across India",
   intro:
     "Hospitals, global technology companies, banks, manufacturers and hotels rely on Aswin to design, install and maintain their fire protection systems. Many have worked with us for years.",
   heroImage: P("Site demo 5.jpg"),
