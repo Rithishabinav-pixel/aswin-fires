@@ -11,6 +11,7 @@ import CustomCursor from "@/components/layout/CustomCursor";
 import AOSInit from "@/components/layout/AOSInit";
 import SmoothScroll from "@/components/layout/SmoothScroll";
 import "./globals.css";
+import Script from "next/script";
 
 // Headings: Bricolage Grotesque at a single weight (500) across the site.
 const headFont = Bricolage_Grotesque({ subsets: ["latin"], weight: ["500"], variable: "--font-heading", display: "swap" });
@@ -30,6 +31,9 @@ export const metadata = {
     images: [{ url: P("pump room ....JPG"), alt: "Fire pump room commissioned by Aswin Fire" }],
   },
   twitter: { card: "summary_large_image" },
+  verification: {
+    google:'VGYRdqWY-m3fB3jNXpLJCVO-xrWc5EmwiXnhXT3_k08',
+  },
 };
 
 export const viewport = {
@@ -66,6 +70,22 @@ const localBusiness = {
 export default function RootLayout({ children }) {
   return (
     <html lang="en-IN" className={`${headFont.variable} ${bodyFont.variable}`}>
+
+      <head>
+        {/* Google Analytics 4 */}
+        <Script
+          src="https://googletagmanager.com"
+          strategy="afterInteractive"
+        />
+        <Script id="google-analytics" strategy="afterInteractive">
+          {`
+             window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+          `}
+        </Script>
+      </head>
+
       <body>
         <a href="#main" className="skip-link">
           Skip to content
