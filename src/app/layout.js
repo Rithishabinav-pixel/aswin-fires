@@ -71,28 +71,27 @@ export default function RootLayout({ children }) {
   return (
     <html lang="en-IN" className={`${headFont.variable} ${bodyFont.variable}`}>
 
-      <head>
-       
-  <Script id="google-tag-manager" strategy="afterInteractive">
-    {`
-      (function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
-      new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
-      j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
-      'https://googletagmanager.com;
-      })(window,document,'script','dataLayer','GTM-K7Q6CW9N');
-    `}
-  </Script>
+        <head>
+        <Script id="google-tag-manager" strategy="afterInteractive">
+          {`
+            (function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+            new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+            j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+            'https://googletagmanager.com;
+            })(window,document,'script','dataLayer','GTM-K7Q6CW9N');
+          `}
+        </Script>
       </head>
 
       <body>
          <noscript>
-    <iframe
-      src="https://googletagmanager.com"
-      height="0"
-      width="0"
-      style={{ display: "none", visibility: "hidden" }}
-    />
-  </noscript>
+          <iframe
+            src="https://googletagmanager.com"
+            height="0"
+            width="0"
+            style={{ display: "none", visibility: "hidden" }}
+          />
+        </noscript>
         <a href="#main" className="skip-link">
           Skip to content
         </a>
